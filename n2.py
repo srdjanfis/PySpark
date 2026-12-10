@@ -61,7 +61,7 @@ filtered_products_1.show()
 
 # Pogoj 2: Zaloga < 10
 print("\nIzdelki z nizko zalogo (< 10):")
-filtered_products_2 = products.filter(col("stock_quantity") < 10)
+filtered_products_2 = filtered_products_1.filter(col("stock_quantity") < 10)
 filtered_products_2.show()
 
 # ============================================================================

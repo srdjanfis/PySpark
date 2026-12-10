@@ -56,6 +56,7 @@ avg_prices.show()
 
 # Join in zapolnitev manjkajočih cen
 df_clean = df_clean.join(avg_prices, "kategorija", "left")
+df_clean.show();
 df_clean = df_clean.withColumn(
     "cena",
     when(col("cena").isNull(), round(col("povp_cena"), 2))
@@ -95,7 +96,7 @@ print(f"Število vrstic: {df_clean.count()}")
 
 # Dodamo stolpec za prihodek
 df_clean = df_clean.withColumn("prihodek", col("cena") * col("količina"))
-
+df_clean.show();
 # Group by kategorija + mesto
 analysis = df_clean.groupBy("kategorija", "mesto").agg(
     round(sum("prihodek"), 2).alias("skupni_prihodek"),

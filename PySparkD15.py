@@ -24,7 +24,7 @@ rdd = spark.sparkContext.parallelize(logs_data)
 
 print("=== IZVIRNI DNEVNIKI ===")
 for log in rdd.take(5):
-    print(log)
+    print(repr(log))
 
 # ============================================
 # NALOGA 1: Število zahtev po IP naslovu

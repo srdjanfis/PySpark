@@ -1,3 +1,5 @@
+import os
+
 from pyspark.sql import SparkSession
 from pyspark.sql.types import StructType, StructField, IntegerType, StringType, DoubleType
 from pyspark.sql.functions import col, avg, count, max as spark_max
@@ -6,7 +8,8 @@ import time
 # Inicijalizacija Spark sesije
 spark = SparkSession.builder \
     .appName("PySpark Naloge") \
-    .master("local[*]") \
+    .master("local[8]") \
+    .config("spark.sql.shuffle.partitions", "8") \
     .getOrCreate()
 
 print("=" * 70)

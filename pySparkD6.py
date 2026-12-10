@@ -12,10 +12,7 @@ import random
 # SETUP: Create SparkSession
 # ============================================================================
 
-spark = SparkSession.builder \
-    .appName("Session2-Solutions") \
-    .config("spark.sql.shuffle.partitions", "4") \
-    .getOrCreate()
+spark = SparkSession.builder.getOrCreate()
 
 print("SparkSession created successfully!")
 print(f"Spark version: {spark.version}\n")

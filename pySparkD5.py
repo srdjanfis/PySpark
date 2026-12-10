@@ -25,7 +25,7 @@ print("EXERCISE 2: Load JSON data and explore nested structures")
 print("=" * 80)
 
 # Read JSON data
-posts = spark.read.json("social_posts.json")
+posts = (spark.read.json("social_posts.json"))
 
 print("\nJSON schema (note the nested structures):")
 posts.printSchema()
