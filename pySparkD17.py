@@ -1,6 +1,7 @@
 from pyspark.ml.classification import LogisticRegression
 from pyspark.ml.evaluation import BinaryClassificationEvaluator
 from pyspark.ml.feature import VectorAssembler
+from pyspark.ml.functions import vector_to_array
 from pyspark.sql import SparkSession
 
 spark = SparkSession.builder \
@@ -30,7 +31,7 @@ lr = LogisticRegression(featuresCol="features", labelCol="opravil")
 model = lr.fit(train)
 
 predictions = model.transform(test)
-predictions.select("ure", "tocke", "opravil", "prediction", "probability").show()
+predictions.select("ure", "tocke", "opravil", "prediction", vector_to_array("probability")[1].alias("verjetnost_opravil")).show()
 
 # Evaluacija
 evaluator = BinaryClassificationEvaluator(labelCol="opravil")
